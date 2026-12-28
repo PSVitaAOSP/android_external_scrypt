@@ -20,7 +20,8 @@ cc_library_static {
     name: "libscrypt_static",
     defaults: ["libscrypt_sources"],
     shared_libs: ["libcrypto"],
-    sdk_version: "9",
+    // posix_memalign (crypto_scrypt-neon.c) is API 16
+    sdk_version: "16",
     host_supported: true,
     vendor_available: true,
 }
